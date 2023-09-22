@@ -1,6 +1,13 @@
-import { IsString } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class UpdateUsernameDto {
- @IsString()
+  @ApiProperty({
+    required: true,
+    type: 'string',
+    description: 'new username',
+  })
+  @IsString()
+  @IsNotEmpty()
   username: string;
 }
