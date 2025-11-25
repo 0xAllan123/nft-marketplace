@@ -7,16 +7,20 @@ import { AuthService } from '../services';
 import { StrategyToken } from '@common/guards/strategy.enum';
 import { ForbiddenException } from 'src/errors';
 import { IPayloadUserJwt, IRequestWithUser } from '@common/interfaces';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class RefreshTokenStrategy extends PassportStrategy(
   Strategy,
   StrategyToken.JWT_REFRESH,
 ) {
-  constructor(private authService: AuthService) {
+  constructor(
+    private readonly authService: AuthService,
+    private readonly configService: ConfigService,
+  ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      secretOrKey: process.env.JWT_REFRESH_PRIVATE_KEY,
+      secretOrKey: configService.get<string>('secrets.JWT_REFRESH_PRIVATE_KEY'),
       passReqToCallback: true,
     });
   }

@@ -1,7 +1,7 @@
 {
-  "name": "ink-backend",
+  "name": "NFT-marketplace-backend",
   "version": "0.0.1",
-  "description": "",
+  "description": "Production-ready NestJS backend for the NFT marketplace, powered by Prisma and PostgreSQL.",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
@@ -148,8 +148,6 @@
     }
   },
   "lint-staged": {
-    "packages/**/*.{js,jsx,ts,tsx,json,css,scss,md}": [
-      "prettier --write"
-    ]
+    "**/*.{js,jsx,ts,tsx,json,css,scss,md}": ["prettier --write"]
   }
 }

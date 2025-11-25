@@ -96,9 +96,9 @@ async function bootstrap() {
   );
 
   const options = new DocumentBuilder()
-    .setTitle('Inkubate')
-    .setDescription('nft marketplace api on ethereum')
-    .setVersion('1.0')
+    .setTitle('NFT Marketplace API')
+    .setDescription('Backend API for the NFT marketplace on Ethereum')
+    .setVersion('1.0.0')
     .build();
 
   const document = SwaggerModule.createDocument(app, options);
